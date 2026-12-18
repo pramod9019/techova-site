@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Techova Solutions</title>
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <meta name="description" content="Techova Solutions builds AI agents that run inside your own cloud, and delivers Databricks, Power BI, Power Platform, DevOps and FinOps services on Azure.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -55,7 +57,12 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 header.site { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line); }
 header.site .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: 0.85rem; }
 .brand { display: flex; align-items: center; gap: 0.6rem; text-decoration: none; color: var(--ink); font-family: var(--font-display); font-weight: 700; font-size: 1.15rem; }
-.brand svg { width: 28px; height: 28px; flex: none; }
+.brand img { height: 36px; width: auto; display: block; }
+.brand .logo-dark { display: none; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .brand .logo-light { display: none; } :root:not([data-theme="light"]) .brand .logo-dark { display: block; } }
+:root[data-theme="dark"] .brand .logo-light { display: none; }
+:root[data-theme="dark"] .brand .logo-dark { display: block; }
+@media (max-width: 420px) { .brand img { height: 30px; } }
 nav.primary { display: flex; gap: 1.4rem; align-items: center; flex-wrap: wrap; }
 nav.primary a { color: var(--muted); text-decoration: none; font-size: var(--step--1); font-weight: 500; }
 nav.primary a:hover { color: var(--ink); }
@@ -147,8 +154,8 @@ footer.site a { color: var(--muted); }
 <header class="site">
   <div class="wrap">
     <a class="brand" href="#top" aria-label="Techova Solutions home">
-      <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="8" fill="var(--accent)"/><path d="M9 11h14M16 11v12" stroke="var(--accent-ink)" stroke-width="3" stroke-linecap="round" fill="none"/><circle cx="23" cy="22" r="2.6" fill="var(--signal)"/></svg>
-      Techova Solutions
+      <img class="logo-light" src="assets/techova-logo.png" alt="Techova" width="307" height="80">
+      <img class="logo-dark" src="assets/techova-logo-dark.png" alt="Techova" width="307" height="80">
     </a>
     <nav class="primary" aria-label="Main">
       <a href="#agents">Agents</a>
