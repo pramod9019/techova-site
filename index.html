@@ -6,7 +6,7 @@
 <title>Techova Solutions</title>
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<meta name="description" content="Techova Solutions builds AI agents that run inside your own cloud, and delivers Databricks, Power BI, Power Platform, DevOps and FinOps services on Azure.">
+<meta name="description" content="Techova Solutions builds AI agents that run inside your own cloud, and delivers Databricks, SQL databases, Power BI, Power Platform, DevOps and FinOps services on Azure.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
@@ -109,13 +109,10 @@ section.block .intro { color: var(--muted); max-width: 40rem; margin-top: 0.9rem
 .principle svg { width: 26px; height: 26px; color: var(--accent); margin-bottom: 0.8rem; }
 
 .agents { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 1.25rem; margin-top: 2.5rem; }
+#agents .agents { grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); }
 .agent { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.5rem; display: flex; flex-direction: column; gap: 0.9rem; min-width: 0; }
 .agent .head { display: flex; justify-content: space-between; align-items: baseline; gap: 0.75rem; flex-wrap: wrap; }
 .agent h3 { font-size: var(--step-1); }
-.status { font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.04em; text-transform: uppercase; padding: 0.15rem 0.55rem; border-radius: 999px; border: 1px solid currentColor; white-space: nowrap; }
-.status.build { color: var(--signal); }
-.status.poc { color: var(--accent); }
-.status.offer { color: var(--ok); }
 .agent p { color: var(--muted); }
 .agent dl { margin: 0; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0.35rem 0.9rem; font-size: var(--step--1); border-top: 1px solid var(--line); padding-top: 0.9rem; margin-top: auto; }
 .agent dt { font-family: var(--font-mono); color: var(--muted); font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.04em; padding-top: 0.1rem; }
@@ -173,7 +170,7 @@ footer.site a { color: var(--muted); }
       <div>
         <div class="eyebrow">AI agents and data platform services</div>
         <h1>AI agents that work inside your own cloud</h1>
-        <p class="lede">We design and build AI agents that read your cost, infrastructure and data platforms, explain what changed, and propose fixes your engineers approve. Your data stays in your tenant. We also build and run the platforms underneath: Databricks, Power BI, Power Platform, DevOps and FinOps.</p>
+        <p class="lede">We design and build AI agents that read your cost, infrastructure and data platforms, explain what changed, and propose fixes your engineers approve. Your data stays in your tenant. We also build and run the platforms underneath: Databricks, SQL databases, Power BI, Power Platform, DevOps and FinOps.</p>
         <div class="actions">
           <a class="btn primary" href="#contact">Book a discovery call</a>
           <a class="btn ghost" href="#agents">See the agents</a>
@@ -234,7 +231,7 @@ footer.site a { color: var(--muted); }
       <p class="intro">Each one starts from a working pattern we have built ourselves, then gets adapted to your platforms and rules.</p>
       <div class="agents">
         <article class="agent">
-          <div class="head"><h3>FinOps agent</h3><span class="status build">In development</span></div>
+          <div class="head"><h3>FinOps agent</h3></div>
           <p>Watches Azure cost every day, links each spike to the resource and change that caused it, and drafts rightsizing and cleanup fixes with savings priced in euros.</p>
           <dl>
             <dt>Reads</dt><dd>Cost exports, Resource Graph, Azure Monitor, Activity Log, Advisor</dd>
@@ -242,7 +239,7 @@ footer.site a { color: var(--muted); }
           </dl>
         </article>
         <article class="agent">
-          <div class="head"><h3>Meeting intelligence</h3><span class="status poc">Proof of concept</span></div>
+          <div class="head"><h3>Meeting intelligence</h3></div>
           <p>Summarises meeting transcripts and tracks decisions and actions across meetings, running privately on your own Azure or Databricks platform.</p>
           <dl>
             <dt>Reads</dt><dd>Meeting transcripts you choose to share</dd>
@@ -250,7 +247,7 @@ footer.site a { color: var(--muted); }
           </dl>
         </article>
         <article class="agent">
-          <div class="head"><h3>DataOps agent</h3><span class="status offer">Available to build</span></div>
+          <div class="head"><h3>DataOps agent</h3></div>
           <p>Monitors Databricks jobs and pipelines, diagnoses failures from logs and lineage, and proposes a fix or a rerun plan for an engineer to approve.</p>
           <dl>
             <dt>Reads</dt><dd>Job runs, cluster logs, Unity Catalog lineage</dd>
@@ -258,7 +255,7 @@ footer.site a { color: var(--muted); }
           </dl>
         </article>
         <article class="agent">
-          <div class="head"><h3>Platform operations agent</h3><span class="status offer">Available to build</span></div>
+          <div class="head"><h3>Platform operations agent</h3></div>
           <p>Answers questions about your cloud estate in plain language and checks drift, tagging and policy against your Terraform code.</p>
           <dl>
             <dt>Reads</dt><dd>Terraform state, Azure Policy, Resource Graph</dd>
@@ -281,6 +278,14 @@ footer.site a { color: var(--muted); }
           <dl>
             <dt>Delivers</dt><dd>Medallion pipelines, Unity Catalog setup, tuned clusters and jobs</dd>
             <dt>Uses</dt><dd>Azure Databricks, Delta Lake, Unity Catalog, Data Factory</dd>
+          </dl>
+        </article>
+        <article class="agent">
+          <div class="head"><h3>SQL databases</h3></div>
+          <p>Design, build and run SQL databases, and move them from on-premises SQL Server to Azure with a clear plan: a migration assessment first, then a tested migration and tuning afterwards.</p>
+          <dl>
+            <dt>Delivers</dt><dd>New databases, SQL Server migration assessments, on-premises to Azure migrations, performance tuning, backup and high availability</dd>
+            <dt>Uses</dt><dd>Azure SQL Database, Azure SQL Managed Instance, SQL Server on Azure VMs, Azure Migrate, Azure Database Migration Service</dd>
           </dl>
         </article>
         <article class="agent">
@@ -355,7 +360,8 @@ footer.site a { color: var(--muted); }
       <div class="stack">
         <div><h3>Models</h3><ul><li>Claude</li><li>Azure OpenAI</li><li>Open-weight models</li></ul></div>
         <div><h3>Agent frameworks</h3><ul><li>Claude Agent SDK</li><li>LangGraph</li><li>Microsoft Agent Framework</li><li>MCP</li></ul></div>
-        <div><h3>Data</h3><ul><li>Azure Databricks</li><li>Delta Lake</li><li>Azure SQL</li><li>Power BI</li></ul></div>
+        <div><h3>Data</h3><ul><li>Azure Databricks</li><li>Delta Lake</li><li>Power BI</li></ul></div>
+        <div><h3>Databases</h3><ul><li>Azure SQL Database</li><li>Azure SQL Managed Instance</li><li>SQL Server</li><li>Azure Database Migration Service</li></ul></div>
         <div><h3>Platform</h3><ul><li>Azure</li><li>Terraform</li><li>Azure DevOps</li><li>GitHub Actions</li><li>Python</li></ul></div>
         <div><h3>Power Platform</h3><ul><li>Power Apps</li><li>Power Automate</li><li>Dataverse</li><li>Copilot Studio</li></ul></div>
         <div><h3>FinOps</h3><ul><li>Azure Cost Management</li><li>FinOps toolkit</li><li>FOCUS</li><li>Azure Advisor</li></ul></div>
